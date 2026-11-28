@@ -1,6 +1,6 @@
 """Compare one Zstandard stream per application against the original P4 stream.
 
-The encode entry point needs the historical pilot.py (here historical_reader.py).
+Encoding reads the P4 stream with the bundled historical_reader.py decoder.
 The verify entry point uses only the comparison stream and the reference manifest.
 """
 import argparse

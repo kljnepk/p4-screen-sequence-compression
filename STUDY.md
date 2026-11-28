@@ -42,27 +42,27 @@ Earlier remote-display systems used tile references and caches. The RFC for RFB 
 
 ## Reproduce the comparison
 
-For a quick end-to-end test, install Pillow and NumPy and run the following command. It generates three small frames, encodes them into a file, decodes it and verifies the original dimensions and RGB bytes.
+From the repository root, create the Python 3.12 virtual environment and install the pinned dependencies as shown in the [README](README.md#try-it). Then run the example. It generates three small frames, encodes them into a file, decodes it and verifies the original dimensions and RGB bytes.
 
 ```sh
-python3 reproduction/example.py
+.venv/bin/python reproduction/example.py
 ```
 
 The first command recomputes the main totals from the 256-row manifest and the 13 application groups with Python's standard library. For a full replay, obtain the reference DroidTask ZIP from the authors’ AutoDroid dataset distribution and use Python with Pillow, NumPy and python-zstandard. [Dataset download in the authors’ README](https://github.com/MobileLLM/AutoDroid/blob/newbranch/README.md) The saved control used python-zstandard 0.25.0 with libzstd 1.5.7. All named output files must be new paths.
 
 ```sh
 python3 verify.py
-python3 reproduction/rebuild_p4.py --zip /path/to/DroidTask.zip --output rebuilt.p4
-python3 reproduction/compare_zstd.py encode control.zsc --p4 rebuilt.p4
-python3 reproduction/compare_zstd.py verify control.zsc
+.venv/bin/python reproduction/rebuild_p4.py --zip /path/to/DroidTask.zip --output rebuilt.p4
+.venv/bin/python reproduction/compare_zstd.py encode control.zsc --p4 rebuilt.p4
+.venv/bin/python reproduction/compare_zstd.py verify control.zsc
 ```
 
-The historical P4 and dataset digests are supplied below. The original PNG byte total comes from the historical table. In the later verification the retained 28,677,463-byte P4 stream supplied the pixels and the manifest supplied the independent target hashes. Re-encoding the recovered pixels reproduced the historical P4 bytes and SHA-256 exactly. The Zstandard decoder independently read its new stream in a separate process. The package distributes the frame ledger, checksums and source code. Original images are obtained separately under their applicable terms. [Archive digests](data/stream_hashes.json) · [Zstandard documentation](https://github.com/facebook/zstd/blob/dev/programs/zstd.1.md)
+The historical P4 and dataset digests are supplied below. The original PNG byte total comes from the historical table. In the later verification the retained 28,677,463-byte P4 stream supplied the pixels and the manifest supplied the independent target hashes. Re-encoding the recovered pixels reproduced the historical P4 bytes and SHA-256 exactly. The Zstandard decoder independently read its new stream in a separate process. The package distributes the frame ledger, checksums and source code. Original images are obtained separately under their applicable terms. [Archive digests](data/stream_hashes.json) · [Zstandard documentation](https://github.com/meta/zstd/blob/v1.5.7/programs/zstd.1.md)
 
 For the two additional snapshot suites, check out Paparazzi commit `30aa6403fede1a3e1af8c35444f9e734599764ad` and run the command below with Pillow, NumPy and python-zstandard. The runner verifies the source PNG digests, rejects transparency and checks both decoders.
 
 ```sh
-python3 reproduction/compare_goldens.py /path/to/paparazzi
+.venv/bin/python reproduction/compare_goldens.py /path/to/paparazzi
 ```
 
 [Measurement provenance, source versions and dataset credits](PROVENANCE.md)

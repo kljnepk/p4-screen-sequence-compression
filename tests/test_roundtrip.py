@@ -3,10 +3,12 @@ import contextlib
 import csv
 import hashlib
 import io
+import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from zipfile import ZipFile
 
 from PIL import Image, ImageDraw
 
@@ -19,6 +21,30 @@ from rebuild_p4 import rebuild
 
 
 class Roundtrip(unittest.TestCase):
+    def test_rebuild_from_zip_with_custom_manifest(self):
+        image = Image.new("RGB", (19, 17), (25, 88, 143))
+        member = "demo/states/screen.png"
+        with tempfile.TemporaryDirectory() as directory:
+            work = Path(directory)
+            source, manifest, output = work / "screens.zip", work / "frames.tsv", work / "out.p4"
+            png = io.BytesIO()
+            image.save(png, format="PNG")
+            with ZipFile(source, "w") as zipped:
+                zipped.writestr(member, png.getvalue())
+            row = dict(app_index=1, sequence=1, source_member=member, width=image.width,
+                       height=image.height, png_bytes=len(png.getvalue()),
+                       rgb_sha256=hashlib.sha256(image.tobytes()).hexdigest())
+            with manifest.open("w", newline="") as target:
+                writer = csv.DictWriter(target, fieldnames=row, delimiter="\t")
+                writer.writeheader()
+                writer.writerow(row)
+            subprocess.run([sys.executable, str(ROOT / "reproduction/rebuild_p4.py"), "--zip",
+                            str(source), "--manifest", str(manifest), "--output", str(output)],
+                           check=True, capture_output=True, text=True)
+            frame, = iter_p4(output.read_bytes())
+            self.assertEqual((frame["w"], frame["h"]), image.size)
+            self.assertEqual(frame["image"].tobytes(), image.tobytes())
+
     def test_groups_and_non_aligned_geometry(self):
         first = Image.new("RGB", (35, 19), (32, 78, 90))
         changed = first.copy()

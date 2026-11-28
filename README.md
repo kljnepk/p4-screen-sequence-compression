@@ -2,6 +2,8 @@
 
 Piotr Wyszyński · Research software and technical note
 
+[![Verify research results on main](https://github.com/kljnepk/p4-screen-sequence-compression/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/kljnepk/p4-screen-sequence-compression/actions/workflows/verify.yml)
+
 **P4 used 45.76% less space than the 256 source PNG files stored separately.** Across 13 Android applications it reduced **52,870,926 B to 28,677,463 B**, saving **24,193,463 B**. Decoding recovered all **256/256** frames in order with the original dimensions and RGB pixels. [Full technical note](STUDY.md)
 
 ![P4 saves 45.76 percent versus separate PNGs. Grouped Zstandard reaches 25.13 MB on the same 256 frames.](figures/screen-archives.png)

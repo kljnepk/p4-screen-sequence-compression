@@ -15,11 +15,15 @@ with (data / "frames.tsv").open(newline="") as source:
 with (data / "per_application.csv").open(newline="") as source:
     groups = list(csv.DictReader(source))
 metadata = json.loads((data / "stream_hashes.json").read_text())
-require(len(frames) == 256 and len(groups) == 13, "Corpus membership")
+require(len(frames) == metadata["screens"] == 256 and len(groups) == metadata["groups"] == 13, "Corpus membership")
 require(len({r["source_member"] for r in frames}) == len(frames), "Duplicate source member")
+require([int(g["app_index"]) for g in groups] == list(range(1, len(groups) + 1)), "Application order")
+expected_order = [(g["app_index"], g["application"], seq)
+                  for g in groups for seq in range(1, int(g["screens"]) + 1)]
+observed_order = [(r["app_index"], r["app"], int(r["sequence"])) for r in frames]
+require(observed_order == expected_order, "Frame order or application boundary mismatch")
 for g in groups:
     chosen = [r for r in frames if r["app_index"] == g["app_index"]]
-    require([int(r["sequence"]) for r in chosen] == list(range(1, int(g["screens"]) + 1)), "Frame order")
     require(sum(int(r["png_bytes"]) for r in chosen) == int(g["png_bytes"]), "PNG ledger")
     # Each group has 19 or 20 frames, hence a one-byte P4 frame-count field.
     require(sum(int(r["record_bytes"]) for r in chosen) + 1 == int(g["p4_group_bytes"]), "P4 ledger")

@@ -4,7 +4,7 @@ The ERC P4 pilot supplies the retained stream and historical decoder. Its cumula
 
 The fixed 256-row table records the selected DroidTask application, source ZIP member, order, dimensions, RGB digest and original PNG file length. The PNG total is the sum of historical file lengths. The new comparison used the archived P4 stream as its image source. Pixel reconstruction covers width, height and RGB samples in order. An original PNG may also contain metadata. The package includes measurements and source-file references. The screenshots themselves are available from the dataset distributors and may contain third-party application content. Obtain the inputs and dependencies under their own terms.
 
-The GIF comparison comes from experiment R023C. The MobileLLM/AutoDroid project and the DroidTask dataset authors provide the original screen collection. NumPy, Pillow, python-zstandard, Zstandard and zlib are external dependencies. [AutoDroid dataset distribution](https://github.com/MobileLLM/AutoDroid/blob/newbranch/README.md) · [DroidTask overview](https://github.com/MobileLLM/DroidTask_DataOverview) · [Zstandard](https://github.com/facebook/zstd)
+The GIF comparison comes from experiment R023C. The MobileLLM/AutoDroid project and the DroidTask dataset authors provide the original screen collection. NumPy, Pillow, python-zstandard, Zstandard and zlib are external dependencies. [AutoDroid dataset distribution](https://github.com/MobileLLM/AutoDroid/blob/newbranch/README.md) · [DroidTask overview](https://github.com/MobileLLM/DroidTask_DataOverview) · [Zstandard](https://github.com/meta/zstd)
 
 | Experiment record (original archive hash) | SHA-256 |
 | --- | --- |
