@@ -1,6 +1,6 @@
 # P4 Tile Dictionary Codec for RGB Screen Sequences
 
-Piotr Wyszyński · Research software and technical note
+Research software and technical note
 
 [![Verify research results on main](https://github.com/kljnepk/p4-screen-sequence-compression/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/kljnepk/p4-screen-sequence-compression/actions/workflows/verify.yml)
 
