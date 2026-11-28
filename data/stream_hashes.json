@@ -1,0 +1,11 @@
+{
+  "original_DroidTask_zip_sha256": "13a7941807f675906a8fd645c2576280e1747ae63f934d03c252bf6bee17369b",
+  "p4_sha256": "aeee56f21c8de89e356f930d4b3a9735d04629c18a0c5b1a1503451cc571ccd3",
+  "zstd_sha256": "31974f6e4fa4bc9c4c6cba5c054990ed0cf9323cc188eca0102b3b9aa80b99c8",
+  "p4_global_header_bytes": 8,
+  "zstd_global_header_bytes": 6,
+  "screens": 256,
+  "groups": 13,
+  "python_zstandard": "0.25.0",
+  "zstd_library": "1.5.7"
+}

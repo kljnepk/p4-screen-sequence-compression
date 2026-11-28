@@ -1,0 +1,16 @@
+panel,method,bytes,measurement
+DroidTask 256,sum of original PNGs,52870926,historical file-size ledger
+DroidTask 256,P4,28677463,retained bitstream
+DroidTask 256,Zstandard application streams,25126784,new round-trip
+DroidTask 256,direct control in module experiment,28677721,"historical, own container"
+DroidTask 256,delta,28504546,historical
+DroidTask 256,delta plus shifts,28097194,historical
+Firefox 19,WebP or Zstd or whole-frame reference,716751,identical retained streams; one decoded afresh
+Firefox 19,control plus P4,716751,identical retained streams; one decoded afresh
+Firefox 19,control plus P4 and delta,716751,identical retained streams; one decoded afresh
+Firefox 19,"control plus P4, delta and shifts",716751,identical retained streams; one decoded afresh
+demo GIF rasters 36,brotli11_full_sequence,2183049,historical
+demo GIF rasters 36,brotli11_per_frame,3138688,historical
+demo GIF rasters 36,no_references,4582651,historical
+demo GIF rasters 36,p4_exact,3530271,historical
+demo GIF rasters 36,zlib9_full_sequence,3931593,historical

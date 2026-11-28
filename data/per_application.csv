@@ -1,0 +1,14 @@
+app_index,application,screens,png_bytes,p4_group_bytes,zstd_group_bytes
+1,DroidTask/applauncher,20,4686653,1172267,992504
+2,DroidTask/calendar,20,1790046,534396,416063
+3,DroidTask/camera,20,14764410,12259595,11490212
+4,DroidTask/clock,20,3333298,1215894,967342
+5,DroidTask/contacts,19,3413151,1610802,1492155
+6,DroidTask/dialer,20,2474064,1526260,1362217
+7,DroidTask/filemanager,19,4677473,1220847,953813
+8,DroidTask/firefox,19,3201804,1592382,1048806
+9,DroidTask/gallery,20,4326680,2934024,2427783
+10,DroidTask/messenger,19,1987336,1097915,946284
+11,DroidTask/musicplayer,20,3197525,1152966,1004017
+12,DroidTask/notes,20,2030729,1182311,1094009
+13,DroidTask/voicerecorder,20,2987757,1177796,931573

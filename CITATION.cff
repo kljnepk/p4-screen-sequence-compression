@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: Please cite this research software and its accompanying technical note when using the implementation
+  or results.
+type: software
+title: P4 Tile Dictionary Codec for RGB Screen Sequences
+authors:
+- family-names: Wyszyński
+  given-names: Piotr
+version: 0.1.0
+abstract: A lossless RGB tile-dictionary codec evaluated on 256 mobile screenshots against independent
+  PNG files and Zstandard with the same application history.
+keywords:
+- lossless compression
+- screen content
+- tile dictionary
+- Android
