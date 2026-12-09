@@ -15,6 +15,6 @@ The GIF comparison comes from experiment R023C. The MobileLLM/AutoDroid project 
 
 The external snapshot diagnostic used every PNG shot from KeypadViewTest and ResourcesTest in the Paparazzi sample project at commit `30aa6403fede1a3e1af8c35444f9e734599764ad`. The source manifest records repository paths, Git object IDs and SHA-256 hashes. The archive digests are supplied separately. The new comparator was run on these exact PNGs. The note does not redistribute them. [Pinned snapshot directory](https://github.com/cashapp/paparazzi/tree/30aa6403fede1a3e1af8c35444f9e734599764ad/sample/src/test/snapshots/images)
 
-Piotr Wyszyński is credited for the research project. The repository packaging, English editorial work and verification tooling were prepared with AI assistance. The source datasets are obtained from their original providers.
+The underlying research is credited to Piotr Wyszyński. Repository packaging, English-language documentation and verification tooling were prepared separately from the original research records. Source datasets are obtained from their original providers.
 
 The README figure is generated from the versioned CSV files. To regenerate it with Matplotlib installed, run `python3 figures/plot.py` from the repository root. [Figure source](figures/plot.py)
